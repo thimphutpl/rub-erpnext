@@ -147,7 +147,6 @@ frappe.ui.form.on("Employee", {
 					company: frm.doc.company,
 					is_department:1
 
-
 				},
 			};
 		});
@@ -192,11 +191,11 @@ frappe.ui.form.on("Employee", {
 		frm.events.update_contact(frm);
 	},
 
-	personal_email: function (frm) {
+	company_email: function (frm) {
 		frm.events.update_contact(frm);
 	},
-
-	company_email: function (frm) {
+	
+	personal_email: function (frm) {
 		frm.events.update_contact(frm);
 	},
 
