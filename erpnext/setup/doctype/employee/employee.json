@@ -1332,14 +1332,14 @@
    "fieldname": "hr_approver",
    "fieldtype": "Link",
    "ignore_user_permissions": 1,
-   "label": "HR First Level Approver",
+   "label": "First Leave Approver",
    "options": "Employee"
   },
   {
    "fieldname": "hr_leave_approver",
    "fieldtype": "Link",
    "ignore_user_permissions": 1,
-   "label": "HR Second Level Approver",
+   "label": "Second Leave Approver",
    "options": "Employee"
   },
   {
@@ -1358,7 +1358,7 @@
  "image_field": "image",
  "is_tree": 1,
  "links": [],
- "modified": "2026-10-14 18:06:11.744357",
+ "modified": "2026-12-01 10:48:44.423776",
  "modified_by": "Administrator",
  "module": "Setup",
  "name": "Employee",
