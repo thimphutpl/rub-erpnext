@@ -35,7 +35,7 @@ class PlanningProject(Document):
 		
 @frappe.whitelist()
 def make_planning_activities(name, from_date, to_date, planning_output):
-	po = frappe.new_doc("Planning Activities")
+	po = frappe.new_doc("Major Activities")
 	po.project = name
 	po.from_date = from_date
 	po.to_date = to_date

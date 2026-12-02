@@ -117,7 +117,7 @@ frappe.query_reports["Budget Reappropriation Report"] = {
             fieldname: "from_activity_type",
             label: __("From Activity Type"),
             fieldtype: "Select",
-            options: ["", "Planning Activities", "Additional Activities"],
+            options: ["", "Major Activities", "Additional Activities"],
             on_change: function(query_report) {
                 let from_activity_type = query_report.get_filter_value("from_activity_type");
                 let college = query_report.get_filter_value("college");
@@ -155,7 +155,7 @@ frappe.query_reports["Budget Reappropriation Report"] = {
             fieldname: "to_activity_type",
             label: __("To Activity Type"),
             fieldtype: "Select",
-            options: ["", "Planning Activities", "Additional Activities"],
+            options: ["", "Major Activities", "Additional Activities"],
             on_change: function(query_report) {
                 let to_activity_type = query_report.get_filter_value("to_activity_type");
                 let college = query_report.get_filter_value("college");

@@ -18,8 +18,8 @@ class APAOutputItem(Document):
 		activity_link: DF.Link | None
 		category: DF.Data | None
 		evidence: DF.Attach | None
+		irt_justification: DF.LongText | None
 		irt_rating: DF.Data | None
-		justification: DF.SmallText | None
 		means_of_verification: DF.Data | None
 		output: DF.SmallText | None
 		output_no: DF.Int
@@ -30,6 +30,7 @@ class APAOutputItem(Document):
 		project_no: DF.Int
 		raw_rating: DF.Data | None
 		remarks: DF.SmallText | None
+		self_justification: DF.LongText | None
 		self_rating: DF.Data | None
 		sub_activity: DF.SmallText | None
 		sub_activity_no: DF.Link | None

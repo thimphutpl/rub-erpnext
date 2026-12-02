@@ -21,7 +21,7 @@ class SupplementaryBudgets(Document):
 		approver_designation: DF.Data | None
 		approver_name: DF.Data | None
 		budget_activity: DF.DynamicLink
-		budget_activity_type: DF.Literal["Planning Activities", "Additional Activities"]
+		budget_activity_type: DF.Literal["Major Activities", "Additional Activities"]
 		budget_output: DF.Link
 		budget_project: DF.Link
 		budget_type: DF.Literal["", "Current", "Capital"]
@@ -47,7 +47,7 @@ class SupplementaryBudgets(Document):
 			frappe.throw(
 				_("Select College, From Activity and Fiscal Year First")
 			)
-		if self.budget_activity_type == "Planning Activities":
+		if self.budget_activity_type == "Major Activities":
 			self.approved_budget_list = frappe.db.sql("""
 				SELECT abi.approved_budget, ab.name
 				FROM `tabApproved Budget` ab
@@ -185,7 +185,7 @@ class SupplementaryBudgets(Document):
 				},
 				update_modified=False
 			)
-		elif self.budget_activity_type == "Planning Activities":
+		elif self.budget_activity_type == "Major Activities":
 			frappe.db.set_value(
 				"Approved Budget Item",
 				budget_row.name,

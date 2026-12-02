@@ -16,8 +16,8 @@ class APAOutcomeItem(Document):
 
 		category: DF.Data | None
 		evidence: DF.Attach | None
+		irt_justification: DF.LongText | None
 		irt_rating: DF.Percent
-		justification: DF.SmallText | None
 		means_of_verification: DF.Data | None
 		outcome: DF.Link | None
 		parent: DF.Data
@@ -25,6 +25,7 @@ class APAOutcomeItem(Document):
 		parenttype: DF.Data
 		raw_rating: DF.Data | None
 		remarks: DF.SmallText | None
+		self_justification: DF.LongText | None
 		self_rating: DF.Data | None
 		target: DF.Data | None
 		unit: DF.Link | None

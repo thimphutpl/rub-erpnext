@@ -6,7 +6,7 @@ from frappe.model.document import Document
 from frappe.utils import getdate
 from frappe.model.naming import make_autoname
 
-class APASubActivities(Document):
+class APAActivities(Document):
 	# begin: auto-generated types
 	# This code is auto-generated. Do not modify anything in this block.
 
@@ -53,7 +53,7 @@ def get_planning_activities(doctype, txt, searchfield, start, page_len, filters)
 		SELECT
 			pa.name,
 			pa.activities
-		FROM `tabPlanning Activities` pa
+		FROM `tabMajor Activities` pa
 		WHERE
 			%(from_year)s >= YEAR(pa.from_date) and %(to_year)s <= YEAR(pa.to_date) and
 			pa.activities LIKE %(txt)s
@@ -62,7 +62,7 @@ def get_planning_activities(doctype, txt, searchfield, start, page_len, filters)
 				FROM `tabIgnore PA For College` ipc
 				WHERE
 					ipc.parent = pa.name
-					AND ipc.parenttype = 'Planning Activities'
+					AND ipc.parenttype = 'Major Activities'
 					AND ipc.college = %(college)s
 					AND (
 						%(college)s != 'Office of Vice Chancellor'

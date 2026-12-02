@@ -143,12 +143,12 @@
    "reqd": 1
   },
   {
-   "default": "Planning Activities",
+   "default": "Major Activities",
    "fieldname": "budget_activity_type",
    "fieldtype": "Select",
    "in_list_view": 1,
    "label": "Budget Activity Type",
-   "options": "Planning Activities\nAdditional Activities"
+   "options": "Major Activities\nAdditional Activities"
   },
   {
    "fieldname": "cost_center",

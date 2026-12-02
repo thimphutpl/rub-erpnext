@@ -25,23 +25,7 @@ class OutcomeTargetSetup(Document):
 		to_year: DF.Link
 		unit: DF.Link
 	# end: auto-generated types
-	# begin: auto-generated types
-	# This code is auto-generated. Do not modify anything in this block.
-
-	from typing import TYPE_CHECKING
-
-	if TYPE_CHECKING:
-		from erpnext.budget.doctype.outcome_indicator_item.outcome_indicator_item import OutcomeIndicatorItem
-		from frappe.types import DF
-
-		college: DF.Link
-		disabled: DF.Check
-		from_year: DF.Link
-		items: DF.Table[OutcomeIndicatorItem]
-		outcome: DF.Link
-		to_year: DF.Link
-		unit: DF.Link
-
+	
 	def autoname(self):
 		college_abbr = frappe.get_value("Company", self.college, "abbr")
 		self.name = make_autoname(f"OTS/{college_abbr}/{self.from_year}-{self.to_year}/.####")

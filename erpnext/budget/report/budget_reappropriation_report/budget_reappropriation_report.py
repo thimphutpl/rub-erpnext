@@ -59,7 +59,7 @@ def get_data(filters):
 			br.from_activity_type,
 			br.from_activity,
 			CASE
-				WHEN br.from_activity_type = 'Planning Activities'
+				WHEN br.from_activity_type = 'Major Activities'
 					THEN pa_from.activities
 				WHEN br.from_activity_type = 'Additional Activities'
 					THEN aa_from.activities
@@ -68,7 +68,7 @@ def get_data(filters):
 			br.to_activity_type,
 			br.to_activity,
 			CASE
-				WHEN br.to_activity_type = 'Planning Activities'
+				WHEN br.to_activity_type = 'Major Activities'
 					THEN pa_to.activities
 				WHEN br.to_activity_type = 'Additional Activities'
 					THEN aa_to.activities
@@ -80,13 +80,13 @@ def get_data(filters):
 			br.appropriation_date
 		from 
 			`tabBudget Reappropiations` br
-		LEFT JOIN `tabPlanning Activities` pa_from
+		LEFT JOIN `tabMajor Activities` pa_from
 			ON pa_from.name = br.from_activity
 
 		LEFT JOIN `tabAdditional Activities` aa_from
 			ON aa_from.name = br.from_activity
 
-		LEFT JOIN `tabPlanning Activities` pa_to
+		LEFT JOIN `tabMajor Activities` pa_to
 			ON pa_to.name = br.to_activity
 
 		LEFT JOIN `tabAdditional Activities` aa_to
@@ -164,7 +164,7 @@ def get_columns():
 			"fieldname": "from_activity_type",
 			"label": _("From Activity Type"),
 			"fieldtype": "Select",
-			"options": ["Planning Activities", "Additional Activities"],
+			"options": ["Major Activities", "Additional Activities"],
 			"width": 200
 		},
 		{
@@ -197,7 +197,7 @@ def get_columns():
 			"fieldname": "to_activity_type",
 			"label": _("To Activity Type"),
 			"fieldtype": "Select",
-			"options": ["Planning Activities", "Additional Activities"],
+			"options": ["Major Activities", "Additional Activities"],
 			"width": 200
 		},
 		{

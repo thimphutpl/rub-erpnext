@@ -5,7 +5,7 @@ import frappe
 from frappe.model.document import Document
 from frappe.model.naming import make_autoname
 
-class PlanningActivitiesTargetSetup(Document):
+class MajorActivitiesTargetSetup(Document):
 	# begin: auto-generated types
 	# This code is auto-generated. Do not modify anything in this block.
 
@@ -34,6 +34,6 @@ class PlanningActivitiesTargetSetup(Document):
 		self.check_duplicate()
 		
 	def check_duplicate(self):
-		pats = frappe.get_value("Planning Activities Target Setup", {"from_year": self.from_year, "to_year": self.to_year, "college": self.college, "activities": self.activities, "name": ["!=", self.name],}, "name")
+		pats = frappe.get_value("Major Activities Target Setup", {"from_year": self.from_year, "to_year": self.to_year, "college": self.college, "activities": self.activities, "name": ["!=", self.name],}, "name")
 		if pats:
-			frappe.throw("Planning Activities Target Setup exist of <b>{0}</b> from year <b>{1}</b> to <b>{2}</b> for <b>{3}</b>".format(self.activities, self.from_year, self.to_year, self.college))
+			frappe.throw("Major Activities Target Setup exist of <b>{0}</b> from year <b>{1}</b> to <b>{2}</b> for <b>{3}</b>".format(self.activities, self.from_year, self.to_year, self.college))

@@ -69,6 +69,7 @@ def get_target_setup_details(from_year, to_year, college, department = None):
 			atoi.unit,
 			atoi.target,
 			atoi.justification,
+			atoi.definition,
 			atoi.activities_no
 		FROM `tabAPA Target Setup` ats
 		INNER JOIN `tabAPA Target Output Item` atoi ON ats.name = atoi.parent
@@ -140,7 +141,7 @@ def get_output_unit(from_year, to_year, college, activity_link, sub_activity_no 
 		if not unit:
 			frappe.throw("No Unit under Activity <b>{0}</b> found from year <b>{1}</b> to <b>{2}</b> for <b>{3}</b>".format(sub_activity_no, from_year, to_year, college))
 	else:
-		unit = frappe.db.get_value("Planning Activities Target Setup", {"from_year": from_year, "to_year": to_year, "college": college, "disabled": 0, "activities": activity_link}, "unit")
+		unit = frappe.db.get_value("Major Activities Target Setup", {"from_year": from_year, "to_year": to_year, "college": college, "disabled": 0, "activities": activity_link}, "unit")
 		if not unit:
 			frappe.throw("No Unit under Major Activity <b>{0}</b> found from year <b>{1}</b> to <b>{2}</b> for <b>{3}</b>".format(activity_link, from_year, to_year, college))
 

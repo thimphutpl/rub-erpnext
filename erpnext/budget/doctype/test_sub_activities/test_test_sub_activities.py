@@ -5,5 +5,5 @@
 from frappe.tests.utils import FrappeTestCase
 
 
-class TestAPASubActivities(FrappeTestCase):
+class Testtestsubactivities(FrappeTestCase):
 	pass

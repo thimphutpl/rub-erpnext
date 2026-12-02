@@ -25,7 +25,7 @@ def get_columns():
 			"label": "Activity Type",
 			"fieldname": "activity_type",
 			"fieldtype": "Select",
-			"options": ["Planning Activities", "Additional Activities"],
+			"options": ["Major Activities", "Additional Activities"],
 			"width": 200
 		},
 		{
@@ -122,7 +122,7 @@ def get_data(filters):
 	activity_type = filters.get("activity_type")
 	budget_type = filters.get("budget_type")
 
-	if activity_type == "Planning Activities":
+	if activity_type == "Major Activities":
 		additional_condition = "AND 1 = 0"
 	elif activity_type == "Additional Activities":
 		planning_condition = "AND 1 = 0"
@@ -145,11 +145,11 @@ def get_data(filters):
 			ab.name AS approved_budget,
 			ab.cost_center,
 			pa.name AS activities,
-			'Planning Activities' AS activity_type
+			'Major Activities' AS activity_type
 		FROM `tabApproved Budget` ab
 		INNER JOIN `tabApproved Budget Item` abi
 			ON abi.parent = ab.name
-		INNER JOIN `tabPlanning Activities` pa
+		INNER JOIN `tabMajor Activities` pa
 			ON abi.activity_link = pa.name
 		WHERE pa.disabled = 0
 			AND ab.college = %(college)s
@@ -215,7 +215,7 @@ def get_data(filters):
 						is_capital,
 						initial_approved_budget,
 						activity_link,
-						'Planning Activities' AS activity_type
+						'Major Activities' AS activity_type
 					FROM `tabApproved Budget Item`
 					WHERE 1 = 1
 					{planning_condition}
@@ -328,9 +328,9 @@ def get_activity_list(activity_type, college=None):
     if not activity_type:
         return []
 
-    if activity_type == "Planning Activities":
+    if activity_type == "Major Activities":
         return frappe.db.get_all(
-            "Planning Activities",
+            "Major Activities",
             fields=["name"],
             order_by="name"
         )

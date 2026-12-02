@@ -1,22 +1,22 @@
 {
  "actions": [],
  "allow_rename": 1,
- "autoname": "field:outcome",
  "creation": "2026-02-19 14:36:33.394828",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
   "section_break_8ger",
   "outcome",
-  "category",
   "unit",
   "weightage",
   "remarks",
   "definition",
   "column_break_hoay",
   "disabled",
+  "category",
   "data_collection_method",
   "data_source",
+  "serial_no",
   "section_break_lekw",
   "items"
  ],
@@ -27,11 +27,10 @@
   },
   {
    "fieldname": "outcome",
-   "fieldtype": "Data",
+   "fieldtype": "Small Text",
    "in_list_view": 1,
    "label": "Outcome",
-   "reqd": 1,
-   "unique": 1
+   "reqd": 1
   },
   {
    "fieldname": "unit",
@@ -81,7 +80,8 @@
   },
   {
    "fieldname": "remarks",
-   "fieldtype": "Long Text",
+   "fieldtype": "Small Text",
+   "hidden": 1,
    "label": "Remarks"
   },
   {
@@ -93,16 +93,23 @@
    "fieldname": "items",
    "fieldtype": "Table",
    "options": "Outcome Indicator Item"
+  },
+  {
+   "fieldname": "serial_no",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Serial No",
+   "reqd": 1,
+   "unique": 1
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-08-27 14:15:43.994168",
+ "modified": "2026-11-05 15:31:16.831266",
  "modified_by": "Administrator",
  "module": "Budget",
  "name": "Outcome Indicator",
- "naming_rule": "By fieldname",
  "owner": "Administrator",
  "permissions": [
   {
@@ -119,7 +126,10 @@
   }
  ],
  "row_format": "Dynamic",
+ "search_fields": "outcome",
+ "show_title_field_in_link": 1,
  "sort_field": "modified",
  "sort_order": "DESC",
- "states": []
+ "states": [],
+ "title_field": "outcome"
 }

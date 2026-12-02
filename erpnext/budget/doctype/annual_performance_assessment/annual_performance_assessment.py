@@ -292,7 +292,7 @@ def calculate_output_irt_rating(raw_rating, activity_link, unit, weightage, coll
 		# 	output_category = frappe.db.sql('''
 		# 		SELECT  
 		# 			oii.category
-		# 		FROM `tabPlanning Activities Target Setup` oi
+		# 		FROM `tabMajor Activities Target Setup` oi
 		# 		INNER JOIN `tabOutput Category Item` oii ON oi.name = oii.parent
 		# 		WHERE oi.activities = %s AND oi.from_year = %s AND oi.to_year = %s
 		# 		AND oi.college = %s AND oii.min < %s AND oii.max >= %s AND oi.disabled = 0
@@ -307,7 +307,7 @@ def calculate_output_irt_rating(raw_rating, activity_link, unit, weightage, coll
 					oii.unit as target,
 					oii.category,
 					oii.raw_rating as score
-				FROM `tabPlanning Activities Target Setup` oi
+				FROM `tabMajor Activities Target Setup` oi
 				INNER JOIN `tabOutput Category Item` oii ON oi.name = oii.parent
 				WHERE oi.activities = %s AND oi.from_year = %s AND oi.to_year = %s
 				AND oi.college = %s AND (
@@ -324,14 +324,14 @@ def calculate_output_irt_rating(raw_rating, activity_link, unit, weightage, coll
 			output_category = frappe.db.sql('''
 				SELECT  
 					oii.category, oii.raw_rating as score
-				FROM `tabPlanning Activities Target Setup` oi
+				FROM `tabMajor Activities Target Setup` oi
 				INNER JOIN `tabOutput Category Item` oii ON oi.name = oii.parent
 				WHERE oi.activities = %s AND oi.from_year = %s AND oi.to_year = %s
 				AND oi.college = %s AND oii.unit = %s AND oi.disabled = 0
 			''',(activity_link, from_year, to_year, college, raw_rating), as_dict=True)
 	
 	# if not output_category:
-	# 	frappe.throw("Category not found in Planning Activities Target Setup or APA Sub Activities")
+	# 	frappe.throw("Category not found in Major Activities Target Setup or APA Sub Activities")
 	# frappe.throw(str(output_category))
 	if output_category:
 		interpolation_categories = frappe.db.sql("""
@@ -460,7 +460,7 @@ def calculate_extra_output_irt_rating(raw_rating, activity_link, unit, weightage
 			''',(activity_link, from_year, to_year, college, raw_rating), as_dict=True)
 	
 	# if not output_category:
-	# 	frappe.throw("Category not found in Planning Activities or APA Sub Activities")
+	# 	frappe.throw("Category not found in Major Activities or APA Sub Activities")
 	if output_category:
 		interpolation_categories = frappe.db.sql("""
 			SELECT

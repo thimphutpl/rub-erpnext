@@ -15,6 +15,7 @@ class MidTermCROutputItem(Document):
 		from frappe.types import DF
 
 		activity_link: DF.Link | None
+		definition: DF.LongText | None
 		drop_activity: DF.Check
 		is_new_activity: DF.Check
 		justification: DF.SmallText | None

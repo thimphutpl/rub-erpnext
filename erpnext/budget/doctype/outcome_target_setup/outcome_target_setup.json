@@ -84,6 +84,7 @@
   },
   {
    "default": "0",
+   "depends_on": "eval: doc.unit != \"Status of Work\"",
    "fieldname": "is_not_range",
    "fieldtype": "Check",
    "label": "Is Not Range"
@@ -92,7 +93,7 @@
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-10-20 15:44:57.794852",
+ "modified": "2026-11-04 10:25:20.945297",
  "modified_by": "Administrator",
  "module": "Budget",
  "name": "Outcome Target Setup",
@@ -112,7 +113,10 @@
   }
  ],
  "row_format": "Dynamic",
+ "search_fields": "outcome",
+ "show_title_field_in_link": 1,
  "sort_field": "modified",
  "sort_order": "DESC",
- "states": []
+ "states": [],
+ "title_field": "outcome"
 }

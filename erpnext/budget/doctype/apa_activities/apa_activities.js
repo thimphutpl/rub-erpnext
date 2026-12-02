@@ -1,7 +1,7 @@
 // Copyright (c) 2026, Frappe Technologies Pvt. Ltd. and contributors
 // For license information, please see license.txt
 
-frappe.ui.form.on("APA Sub Activities", {
+frappe.ui.form.on("APA Activities", {
     setup(frm) {
         frm.set_query("college", function () {
             return {
@@ -135,7 +135,7 @@ function toggle_child_fields(frm, clear_table = false, clear_fields = false) {
 function set_activity_filter(frm) {
     frm.set_query("activity", function() {
         return {
-            query: "erpnext.budget.doctype.apa_sub_activities.apa_sub_activities.get_planning_activities",
+            query: "erpnext.budget.doctype.apa_activities.apa_activities.get_planning_activities",
             filters: {
                 college: frm.doc.college,
                 from_year: frm.doc.from_year,

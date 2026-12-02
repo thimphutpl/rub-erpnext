@@ -1,9 +1,9 @@
 # Copyright (c) 2026, Frappe Technologies Pvt. Ltd. and contributors
 # For license information, please see license.txt
 
-# import frappe
+import frappe
 from frappe.model.document import Document
-
+from frappe.model.naming import make_autoname
 
 class OutcomeIndicator(Document):
 	# begin: auto-generated types
@@ -21,9 +21,13 @@ class OutcomeIndicator(Document):
 		definition: DF.LongText | None
 		disabled: DF.Check
 		items: DF.Table[OutcomeIndicatorItem]
-		outcome: DF.Data
-		remarks: DF.LongText | None
+		outcome: DF.SmallText
+		remarks: DF.SmallText | None
+		serial_no: DF.Data
 		unit: DF.Link | None
 		weightage: DF.Data | None
 	# end: auto-generated types
 	pass
+
+	def autoname(self):
+		self.name = make_autoname(f"Outcome-.####")

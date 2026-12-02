@@ -232,6 +232,115 @@
   {
    "hidden": 0,
    "is_query_report": 0,
+   "label": "Master and Settings",
+   "link_count": 10,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "APA Calendar",
+   "link_count": 0,
+   "link_to": "APA Calendar",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "APA Settings",
+   "link_count": 0,
+   "link_to": "APA Settings",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "APA Status",
+   "link_count": 0,
+   "link_to": "APA Status",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "APA Unit",
+   "link_count": 0,
+   "link_to": "APA Unit",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "APA Category",
+   "link_count": 0,
+   "link_to": "APA Category",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Activities",
+   "link_count": 0,
+   "link_to": "Activities",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "APA Activities",
+   "link_count": 0,
+   "link_to": "APA Activities",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Output Indicator",
+   "link_count": 0,
+   "link_to": "Output Indicator",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Outcome Indicator",
+   "link_count": 0,
+   "link_to": "Outcome Indicator",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Outcome Target Setup",
+   "link_count": 0,
+   "link_to": "Outcome Target Setup",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
    "label": "Masters and Settings",
    "link_count": 7,
    "link_type": "DocType",
@@ -291,9 +400,9 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "Planning Activities",
+   "label": "Major Activities",
    "link_count": 0,
-   "link_to": "Planning Activities",
+   "link_to": "Major Activities",
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link"
@@ -301,134 +410,15 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "Planning Activities Target Setup",
+   "label": "Major Activities Target Setup",
    "link_count": 0,
-   "link_to": "Planning Activities Target Setup",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Master and Settings",
-   "link_count": 11,
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Card Break"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "APA Calendar",
-   "link_count": 0,
-   "link_to": "APA Calendar",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "APA Settings",
-   "link_count": 0,
-   "link_to": "APA Settings",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "APA Status",
-   "link_count": 0,
-   "link_to": "APA Status",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "APA Unit",
-   "link_count": 0,
-   "link_to": "APA Unit",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "APA Category",
-   "link_count": 0,
-   "link_to": "APA Category",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Sub Activities List",
-   "link_count": 0,
-   "link_to": "Sub Activities List",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "APA Sub Activities",
-   "link_count": 0,
-   "link_to": "APA Sub Activities",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Additional Sub Activities",
-   "link_count": 0,
-   "link_to": "Additional Sub Activities",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Output Indicator",
-   "link_count": 0,
-   "link_to": "Output Indicator",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Outcome Indicator",
-   "link_count": 0,
-   "link_to": "Outcome Indicator",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Outcome Target Setup",
-   "link_count": 0,
-   "link_to": "Outcome Target Setup",
+   "link_to": "Major Activities Target Setup",
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link"
   }
  ],
- "modified": "2026-10-20 16:00:13.676243",
+ "modified": "2026-11-04 10:25:44.797853",
  "modified_by": "Administrator",
  "module": "Budget",
  "name": "Planning & Budget",

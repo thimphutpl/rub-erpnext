@@ -64,27 +64,51 @@ def fetch_budgetplan(from_year, to_year, college):
 			pa.name as activity_link,
 			sa.name AS sub_activity_no,
 			COALESCE(sa.sub_activity, NULL) AS sub_activity,
-			COALESCE(sa.unit, pats.unit) AS unit,		
+			sa.unit,		
 			po.output,
 			pp.project,
 			pa.activities
-		FROM `tabPlanning Activities` pa
+		FROM `tabMajor Activities` pa
 		LEFT JOIN `tabPlanning Project` pp
 		ON pa.project = pp.name
 		LEFT JOIN `tabPlanning Output` po
 		ON pp.planning_output = po.name
-		INNER JOIN `tabPlanning Activities Target Setup` pats
-			ON pa.name = pats.activities
-			AND pats.disabled = 0
-			AND pats.college = %s
-		LEFT JOIN `tabAPA Sub Activities` sa
+		INNER JOIN `tabAPA Activities` sa
 			ON sa.activity = pa.name
 			AND sa.from_year = %s
 			AND sa.to_year = %s
 			AND sa.college = %s
 			AND sa.disabled = 0
 		WHERE %s not in (select college from `tabIgnore PA For College` ipa where ipa.parent = pa.name)
-	""", (college, from_year, to_year, college, college), as_dict=True)
+	""", (from_year, to_year, college, college), as_dict=True)
+	# approved_budget_items = frappe.db.sql("""
+	# 	SELECT  
+	# 		po.serial_number as output_no,
+	# 		pp.serial_number as project_no,
+	# 		pa.name as activity_link,
+	# 		sa.name AS sub_activity_no,
+	# 		COALESCE(sa.sub_activity, NULL) AS sub_activity,
+	# 		COALESCE(sa.unit, pats.unit) AS unit,		
+	# 		po.output,
+	# 		pp.project,
+	# 		pa.activities
+	# 	FROM `tabMajor Activities` pa
+	# 	LEFT JOIN `tabPlanning Project` pp
+	# 	ON pa.project = pp.name
+	# 	LEFT JOIN `tabPlanning Output` po
+	# 	ON pp.planning_output = po.name
+	# 	LEFT JOIN `tabMajor Activities Target Setup` pats
+	# 		ON pa.name = pats.activities
+	# 		AND pats.disabled = 0
+	# 		AND pats.college = %s
+	# 	LEFT JOIN `tabAPA Sub Activities` sa
+	# 		ON sa.activity = pa.name
+	# 		AND sa.from_year = %s
+	# 		AND sa.to_year = %s
+	# 		AND sa.college = %s
+	# 		AND sa.disabled = 0
+	# 	WHERE %s not in (select college from `tabIgnore PA For College` ipa where ipa.parent = pa.name)
+	# """, (college, from_year, to_year, college, college), as_dict=True)
 
 	approved_budget_extra_items = frappe.db.sql("""
 		SELECT
@@ -121,23 +145,23 @@ def fetch_budgetplan(from_year, to_year, college):
 		"approved_budget_extra_items": approved_budget_extra_items
 	} 
 
-@frappe.whitelist()
-def get_activity_weightage(from_year, to_year, college, activity_link):
-	if not activity_link:
-		return
+# @frappe.whitelist()
+# def get_activity_weightage(from_year, to_year, college, activity_link):
+# 	if not activity_link:
+# 		return
 	
-	output_category_items = frappe.db.sql("""
-		SELECT  
-			oic.category,
-			oic.max,
-			oic.min,
-			oic.unit as grade,
-			oic.raw_rating as score
-		FROM `tabPlanning Activities Target Setup` pats
-		INNER JOIN `tabOutput Category Item` oci
-		ON pats.name = oci.parent
-		WHERE pats.from_year = %s AND pats.to_year = %s AND pats.college = %s AND pats.activities = %s
-		ORDER BY idx ASC
-	""", (from_year, to_year, college, activity_link), as_dict=True)
+# 	output_category_items = frappe.db.sql("""
+# 		SELECT  
+# 			oic.category,
+# 			oic.max,
+# 			oic.min,
+# 			oic.unit as grade,
+# 			oic.raw_rating as score
+# 		FROM `tabMajor Activities Target Setup` pats
+# 		INNER JOIN `tabOutput Category Item` oci
+# 		ON pats.name = oci.parent
+# 		WHERE pats.from_year = %s AND pats.to_year = %s AND pats.college = %s AND pats.activities = %s
+# 		ORDER BY idx ASC
+# 	""", (from_year, to_year, college, activity_link), as_dict=True)
 
-	return output_category_items
+# 	return output_category_items

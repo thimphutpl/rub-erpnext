@@ -58,7 +58,8 @@ def fetch_output_and_outcome(from_year, to_year, college, department):
 			oii.output,
 			oii.project,
 			oii.activities,
-			oii.sub_activity
+			oii.sub_activity,
+			oii.definition
 		FROM `tabOutput Indicator` oi 
 		INNER JOIN `tabOutput Indicator Item` oii ON oi.name = oii.parent
 		WHERE oi.from_year = %s and oi.to_year = %s and oi.college = %s {conditions}
@@ -144,7 +145,7 @@ def get_activity_weightage(from_year, to_year, college, activity_link, sub_activ
 				oci.min,
 				oci.unit as grade,
 				oci.raw_rating as score
-			FROM `tabPlanning Activities Target Setup` pats
+			FROM `tabMajor Activities Target Setup` pats
 			INNER JOIN `tabOutput Category Item` oci
 			ON pats.name = oci.parent
 			WHERE pats.from_year = %s AND pats.to_year = %s AND pats.college = %s AND pats.activities = %s

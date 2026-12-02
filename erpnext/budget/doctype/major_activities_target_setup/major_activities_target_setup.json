@@ -51,7 +51,7 @@
    "fieldtype": "Link",
    "in_list_view": 1,
    "label": "Activities",
-   "options": "Planning Activities",
+   "options": "Major Activities",
    "reqd": 1
   },
   {
@@ -96,10 +96,10 @@
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-10-22 16:18:38.212573",
+ "modified": "2026-10-28 15:51:38.835349",
  "modified_by": "Administrator",
  "module": "Budget",
- "name": "Planning Activities Target Setup",
+ "name": "Major Activities Target Setup",
  "owner": "Administrator",
  "permissions": [
   {

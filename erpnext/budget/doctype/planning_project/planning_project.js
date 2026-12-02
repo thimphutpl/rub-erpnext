@@ -4,7 +4,7 @@
 frappe.ui.form.on("Planning Project", {
 	refresh(frm) {
         if (frm.doc.docstatus == 1) {
-			cur_frm.add_custom_button(__("Make Planning Activities"),
+			cur_frm.add_custom_button(__("Make Major Activities"),
 				function () {
 					frm.events.make_planning_activities(frm);
 				}

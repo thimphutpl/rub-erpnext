@@ -184,18 +184,18 @@
    "reqd": 1
   },
   {
-   "default": "Planning Activities",
+   "default": "Major Activities",
    "fieldname": "from_activity_type",
    "fieldtype": "Select",
    "label": "From Activity Type",
-   "options": "Planning Activities\nAdditional Activities"
+   "options": "Major Activities\nAdditional Activities"
   },
   {
-   "default": "Planning Activities",
+   "default": "Major Activities",
    "fieldname": "to_activity_type",
    "fieldtype": "Select",
    "label": "To Activity Type",
-   "options": "Planning Activities\nAdditional Activities"
+   "options": "Major Activities\nAdditional Activities"
   },
   {
    "fieldname": "available_balance",

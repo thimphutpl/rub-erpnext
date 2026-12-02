@@ -64,7 +64,7 @@ def get_target_setup_details(from_year, to_year, college, department = None):
 			INNER JOIN `tabMid Term CR Output Item` mtcoi
 			ON mtcoi.parent = amtacr.name
 			AND mtcoi.drop_activity = 0
-			INNER JOIN `tabPlanning Activities` pa 
+			INNER JOIN `tabMajor Activities` pa 
 			ON mtcoi.activity_link = pa.name
 			INNER JOIN `tabPlanning Project` pp 
 			ON pp.name = pa.project

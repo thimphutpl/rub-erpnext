@@ -52,7 +52,7 @@
    "fieldtype": "Link",
    "label": "Amended From",
    "no_copy": 1,
-   "options": "Planning Activities",
+   "options": "Major Activities",
    "print_hide": 1,
    "read_only": 1,
    "search_index": 1
@@ -139,10 +139,10 @@
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-09-15 15:56:55.822729",
+ "modified": "2026-10-28 15:59:23.821332",
  "modified_by": "Administrator",
  "module": "Budget",
- "name": "Planning Activities",
+ "name": "Major Activities",
  "naming_rule": "Expression (old style)",
  "owner": "Administrator",
  "permissions": [
@@ -166,6 +166,17 @@
    "read": 1,
    "report": 1,
    "role": "Budget Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Planning Officer",
    "share": 1,
    "write": 1
   }

@@ -213,7 +213,7 @@ def calculate_output_irt_rating(raw_rating, activity_link, unit, weightage, sub_
 			output_category = frappe.db.sql('''
 				SELECT  
 					oii.category
-				FROM `tabPlanning Activities` oi
+				FROM `tabMajor Activities` oi
 				INNER JOIN `tabOutput Category Item` oii ON oi.name = oii.parent
 				WHERE oi.name = %s AND oii.min < %s AND oii.max >= %s AND oi.disabled = 0
 			''',(activity_link, raw_rating, raw_rating), as_dict=True)
@@ -221,7 +221,7 @@ def calculate_output_irt_rating(raw_rating, activity_link, unit, weightage, sub_
 			output_category = frappe.db.sql('''
 				SELECT  
 					oii.category
-				FROM `tabPlanning Activities` oi
+				FROM `tabMajor Activities` oi
 				INNER JOIN `tabOutput Category Item` oii ON oi.name = oii.parent
 				WHERE oi.name = %s AND oii.min < %s AND oii.max >= %s AND oi.disabled = 0
 			''',(activity_link, flt(raw_rating), flt(raw_rating)), as_dict=True)
@@ -229,13 +229,13 @@ def calculate_output_irt_rating(raw_rating, activity_link, unit, weightage, sub_
 			output_category = frappe.db.sql('''
 				SELECT  
 					oii.category, raw_rating
-				FROM `tabPlanning Activities` oi
+				FROM `tabMajor Activities` oi
 				INNER JOIN `tabOutput Category Item` oii ON oi.name = oii.parent
 				WHERE oi.name = %s AND oii.unit = %s AND oi.disabled = 0
 			''',(activity_link, raw_rating), as_dict=True)
 	
 	if not output_category:
-		frappe.throw("Category not found in Planning Activities or APA Sub Activities")
+		frappe.throw("Category not found in Major Activities or APA Sub Activities")
 
 	interpolation_categories = frappe.db.sql("""
 		SELECT
@@ -329,7 +329,7 @@ def calculate_extra_output_irt_rating(raw_rating, activity_link, unit, weightage
 			''',(activity_link, raw_rating), as_dict=True)
 	
 	if not output_category:
-		frappe.throw("Category not found in Planning Activities or APA Sub Activities")
+		frappe.throw("Category not found in Major Activities or APA Sub Activities")
 	interpolation_categories = frappe.db.sql("""
 		SELECT
 			apa_max,

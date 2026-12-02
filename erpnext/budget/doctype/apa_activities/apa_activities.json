@@ -30,7 +30,7 @@
    "fieldtype": "Link",
    "label": "Amended From",
    "no_copy": 1,
-   "options": "APA Sub Activities",
+   "options": "APA Activities",
    "print_hide": 1,
    "read_only": 1,
    "search_index": 1
@@ -40,7 +40,7 @@
    "fieldtype": "Link",
    "in_list_view": 1,
    "label": "Major Activity",
-   "options": "Planning Activities",
+   "options": "Major Activities",
    "reqd": 1
   },
   {
@@ -103,7 +103,7 @@
    "fieldtype": "Link",
    "in_list_view": 1,
    "label": "Activity",
-   "options": "Sub Activities List",
+   "options": "Activities",
    "reqd": 1
   },
   {
@@ -117,10 +117,10 @@
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-10-22 16:18:01.108678",
+ "modified": "2026-10-28 16:06:07.441120",
  "modified_by": "Administrator",
  "module": "Budget",
- "name": "APA Sub Activities",
+ "name": "APA Activities",
  "owner": "Administrator",
  "permissions": [
   {

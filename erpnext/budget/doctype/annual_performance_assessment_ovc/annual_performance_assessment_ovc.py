@@ -227,7 +227,7 @@ def calculate_output_irt_rating(raw_rating, activity_link, unit, weightage, coll
 					oii.min as apa_min,
 					oii.unit as target,
 					oii.raw_rating as score
-				FROM `tabPlanning Activities Target Setup` oi
+				FROM `tabMajor Activities Target Setup` oi
 				INNER JOIN `tabOutput Category Item` oii ON oi.name = oii.parent
 				WHERE oi.activities = %s AND oi.from_year = %s AND oi.to_year = %s
 				AND oi.college = %s AND (
@@ -244,7 +244,7 @@ def calculate_output_irt_rating(raw_rating, activity_link, unit, weightage, coll
 			output_category = frappe.db.sql('''
 				SELECT  
 					oii.category, oii.raw_rating as score
-				FROM `tabPlanning Activities Target Setup` oi
+				FROM `tabMajor Activities Target Setup` oi
 				INNER JOIN `tabOutput Category Item` oii ON oi.name = oii.parent
 				WHERE oi.activities = %s AND oi.from_year = %s AND oi.to_year = %s
 				AND oi.college = %s AND oii.unit = %s AND oi.disabled = 0 AND oi.department = %s

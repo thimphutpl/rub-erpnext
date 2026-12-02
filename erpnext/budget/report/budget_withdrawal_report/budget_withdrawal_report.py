@@ -53,13 +53,13 @@ def get_data(filters):
 		SELECT bw.name, bw.cost_center, bw.budget_activity_type, bw.budget_activity, bw.budget_type, bw.withdrawal_amount,
 		bw.remarks, bw.posting_date as date,
 		CASE
-			WHEN bw.budget_activity_type = 'Planning Activities'
+			WHEN bw.budget_activity_type = 'Major Activities'
 				THEN pa.activities
 			WHEN bw.budget_activity_type = 'Additional Activities'
 				THEN aa.activities
 		END AS budget_activity_name
 		FROM `tabBudget Withdrawal` bw
-		LEFT JOIN `tabPlanning Activities` pa
+		LEFT JOIN `tabMajor Activities` pa
 			ON pa.name = bw.budget_activity
 		LEFT JOIN `tabAdditional Activities` aa
 			ON aa.name = bw.budget_activity
@@ -113,7 +113,7 @@ def get_columns(filters):
 		   "fieldname": "budget_activity_type",
 			"label": _("Activity Type"),
 			"fieldtype": "Select",
-			"options": ["Planning Activities, Additional Activities"],
+			"options": ["Major Activities, Additional Activities"],
 			"width": 120
 		},
 		{

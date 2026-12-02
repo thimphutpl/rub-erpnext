@@ -16,6 +16,7 @@ class APATargetOutputItem(Document):
 
 		activities: DF.SmallText | None
 		activity_link: DF.Link | None
+		definition: DF.SmallText | None
 		justification: DF.SmallText | None
 		output: DF.SmallText | None
 		output_no: DF.Int

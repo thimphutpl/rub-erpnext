@@ -3,6 +3,14 @@
 
 frappe.ui.form.on("APA Target Setup", {
 	refresh(frm) {
+        const output_grid = frm.fields_dict.output_items.grid;
+        ["justification", "status"].forEach(fieldname => {
+            output_grid.update_docfield_property(fieldname, "hidden", 1);
+        });
+        const outcome_grid = frm.fields_dict.output_items.grid;
+        ["justification", "status"].forEach(fieldname => {
+            outcome_grid.update_docfield_property(fieldname, "hidden", 1);
+        });
         frm.set_df_property('outcome_items', 'cannot_add_rows', true);
         frm.set_df_property('outcome_items', 'cannot_delete_rows', true);
         frm.set_df_property('output_items', 'cannot_add_rows', true);
@@ -96,6 +104,7 @@ frappe.ui.form.on("APA Target Setup", {
                             child.weightage = row.weightage
                             child.sub_activity_no = row.sub_activity_no
                             child.sub_activity = row.sub_activity
+                            child.definition = row.definition
                         });
     
                         frm.refresh_field("output_items");

@@ -84,7 +84,7 @@
    "fieldtype": "Link",
    "in_list_view": 1,
    "label": "Activity",
-   "options": "Planning Activities",
+   "options": "Major Activities",
    "read_only": 1
   },
   {
@@ -139,7 +139,7 @@
   {
    "fieldname": "planning_activities_name",
    "fieldtype": "Data",
-   "label": "Planning Activities Name"
+   "label": "Major Activities Name"
   },
   {
    "columns": 2,
@@ -154,7 +154,7 @@
  "index_web_pages_for_search": 1,
  "istable": 1,
  "links": [],
- "modified": "2026-08-14 09:53:37.165417",
+ "modified": "2026-10-28 15:51:37.599599",
  "modified_by": "Administrator",
  "module": "Budget",
  "name": "Approved Budget Item",

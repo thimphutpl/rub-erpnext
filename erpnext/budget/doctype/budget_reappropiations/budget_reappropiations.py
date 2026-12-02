@@ -25,7 +25,7 @@ class BudgetReappropiations(Document):
 		available_balance: DF.Currency
 		college: DF.Link
 		from_activity: DF.DynamicLink
-		from_activity_type: DF.Literal["Planning Activities", "Additional Activities"]
+		from_activity_type: DF.Literal["Major Activities", "Additional Activities"]
 		from_budget_type: DF.Literal["", "Current", "Capital"]
 		from_cost_center: DF.Link
 		from_output: DF.Link
@@ -33,7 +33,7 @@ class BudgetReappropiations(Document):
 		from_year: DF.Link
 		remarks: DF.SmallText | None
 		to_activity: DF.DynamicLink
-		to_activity_type: DF.Literal["Planning Activities", "Additional Activities"]
+		to_activity_type: DF.Literal["Major Activities", "Additional Activities"]
 		to_budget_type: DF.Literal["", "Current", "Capital"]
 		to_cost_center: DF.Link
 		to_output: DF.Link
@@ -56,14 +56,14 @@ class BudgetReappropiations(Document):
 		approver_name: DF.Data | None
 		college: DF.Link
 		from_activity: DF.DynamicLink
-		from_activity_type: DF.Literal["Planning Activities", "Additional Activities"]
+		from_activity_type: DF.Literal["Major Activities", "Additional Activities"]
 		from_budget_type: DF.Literal["", "Current", "Capital"]
 		from_output: DF.Link
 		from_project: DF.Link
 		from_year: DF.Link
 		remarks: DF.SmallText | None
 		to_activity: DF.DynamicLink
-		to_activity_type: DF.Literal["Planning Activities", "Additional Activities"]
+		to_activity_type: DF.Literal["Major Activities", "Additional Activities"]
 		to_budget_type: DF.Literal["", "Current", "Capital"]
 		to_output: DF.Link
 		to_project: DF.Link
@@ -82,7 +82,7 @@ class BudgetReappropiations(Document):
 			frappe.throw(
 				_("Select College, From Activity, From and To Year First")
 			)
-		if self.from_activity_type == "Planning Activities":
+		if self.from_activity_type == "Major Activities":
 			self.approved_budget_list = frappe.db.sql("""
 				SELECT abi.approved_budget, ab.name
 				FROM `tabApproved Budget` ab
@@ -252,7 +252,7 @@ def get_availabe_balance(from_activity, from_activity_type, from_year, to_year, 
 			FROM `tabConsumed Budget`
 			WHERE activity_type = %s AND activity = %s AND docstatus = 1
 		""", (from_activity_type, from_activity), as_dict=True)
-	if from_activity_type == "Planning Activities":
+	if from_activity_type == "Major Activities":
 		approved_budget = frappe.db.sql("""
 			SELECT
 				approved_budget

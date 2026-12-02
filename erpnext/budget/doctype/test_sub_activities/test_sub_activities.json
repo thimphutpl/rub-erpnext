@@ -1,8 +1,7 @@
 {
  "actions": [],
  "allow_rename": 1,
- "autoname": "field:activity",
- "creation": "2026-09-15 14:57:38.270474",
+ "creation": "2026-10-28 15:34:34.245617",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
@@ -14,7 +13,7 @@
    "fieldname": "major_activity",
    "fieldtype": "Link",
    "label": "Major Activity",
-   "options": "Planning Activities"
+   "options": "Major Activities"
   },
   {
    "fieldname": "activity",
@@ -26,11 +25,10 @@
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-09-15 15:52:19.796888",
+ "modified": "2026-10-28 15:51:40.026196",
  "modified_by": "Administrator",
  "module": "Budget",
- "name": "Sub Activities List",
- "naming_rule": "By fieldname",
+ "name": "test sub activities",
  "owner": "Administrator",
  "permissions": [
   {

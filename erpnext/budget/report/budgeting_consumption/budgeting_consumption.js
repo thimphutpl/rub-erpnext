@@ -56,7 +56,7 @@ frappe.query_reports["Budgeting Consumption"] = {
             fieldname: "activity_type",
             label: __("Activity Type"),
             fieldtype: "Select",
-            options: ["", "Planning Activities", "Additional Activities"],
+            options: ["", "Major Activities", "Additional Activities"],
             on_change: function(query_report) {
                 let activity_type = query_report.get_filter_value("activity_type");
                 let college = query_report.get_filter_value("college");
