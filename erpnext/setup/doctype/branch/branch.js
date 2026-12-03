@@ -21,6 +21,14 @@ frappe.ui.form.on("Branch", {
                 }
             }
         })
+        frm.set_query("cost_center", function() {
+            return {
+                filters: {
+                    "company": frm.doc.company,
+                    "is_group": 0
+                }
+            };
+        });
 	},
 
 	refresh: function (frm) {

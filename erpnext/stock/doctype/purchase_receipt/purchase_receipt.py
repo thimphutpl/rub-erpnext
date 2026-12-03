@@ -140,6 +140,7 @@ class PurchaseReceipt(BuyingController):
 		total_net_weight: DF.Float
 		total_qty: DF.Float
 		total_taxes_and_charges: DF.Currency
+		tpn_number: DF.Data | None
 		transporter_name: DF.Data | None
 	# end: auto-generated types
 	def autoname(self):

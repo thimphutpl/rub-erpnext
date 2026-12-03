@@ -2,6 +2,7 @@
  "actions": [],
  "allow_auto_repeat": 1,
  "allow_import": 1,
+ "allow_rename": 1,
  "autoname": "naming_series:journal_entry_series",
  "creation": "2022-01-25 10:29:58.717206",
  "doctype": "DocType",
@@ -671,7 +672,7 @@
    "fieldname": "activity_type",
    "fieldtype": "Select",
    "label": "Activity Type",
-   "options": "Planning Activities\nAdditional Activities"
+   "options": "Major Activities\nAdditional Activities"
   },
   {
    "allow_on_submit": 1,
@@ -735,7 +736,7 @@
    "table_fieldname": "payment_entries"
   }
  ],
- "modified": "2026-09-28 12:51:30.046821",
+ "modified": "2026-10-09 11:42:41.262890",
  "modified_by": "Administrator",
  "module": "Accounts",
  "name": "Journal Entry",

@@ -578,7 +578,7 @@ def validate_against_planning_activities(args):
 def get_budget_amount(args):
 	posting_date = args.posting_date
 	result = None
-	if args.activity_type == "Planning Activities":
+	if args.activity_type == "Major Activities":
 		result = frappe.db.sql(
 			"""
 			select api.approved_budget from 

@@ -71,7 +71,7 @@ class PurchaseInvoice(BuyingController):
 		from frappe.types import DF
 
 		activity: DF.DynamicLink | None
-		activity_type: DF.Literal["", "Planning Activities", "Additional Activities"]
+		activity_type: DF.Literal["", "Major Activities", "Additional Activities"]
 		additional_discount_percentage: DF.Float
 		address_display: DF.SmallText | None
 		advance_tax: DF.Table[AdvanceTax]

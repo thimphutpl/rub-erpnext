@@ -1800,7 +1800,7 @@
    "fieldname": "activity_type",
    "fieldtype": "Select",
    "label": "Activity Type",
-   "options": "\nPlanning Activities\nAdditional Activities"
+   "options": "\nMajor Activities\nAdditional Activities"
   },
   {
    "bold": 1,
@@ -1819,7 +1819,7 @@
  "idx": 204,
  "is_submittable": 1,
  "links": [],
- "modified": "2026-07-31 14:33:32.680752",
+ "modified": "2026-11-19 12:50:39.928212",
  "modified_by": "Administrator",
  "module": "Accounts",
  "name": "Purchase Invoice",

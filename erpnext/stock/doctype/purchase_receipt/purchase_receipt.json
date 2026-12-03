@@ -17,6 +17,7 @@
   "naming_series",
   "supplier",
   "supplier_name",
+  "tpn_number",
   "column_break1",
   "posting_date",
   "schedule_date",
@@ -221,6 +222,16 @@
    "fieldtype": "Data",
    "in_global_search": 1,
    "label": "Supplier Name",
+   "read_only": 1
+  },
+  {
+   "bold": 1,
+   "depends_on": "supplier",
+   "fetch_from": "supplier.supplier_tpn_no",
+   "fieldname": "tpn_number",
+   "fieldtype": "Data",
+   "in_global_search": 1,
+   "label": "TPN Number",
    "read_only": 1
   },
   {
@@ -1380,14 +1391,14 @@
    "fieldname": "activity",
    "fieldtype": "Link",
    "label": "Activity",
-   "options": "Planning Activities"
+   "options": "Major Activities"
   }
  ],
  "icon": "fa fa-truck",
  "idx": 261,
  "is_submittable": 1,
  "links": [],
- "modified": "2026-06-04 09:05:02.226740",
+ "modified": "2026-10-28 15:51:37.879999",
  "modified_by": "Administrator",
  "module": "Stock",
  "name": "Purchase Receipt",

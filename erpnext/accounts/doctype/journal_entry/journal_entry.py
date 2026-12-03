@@ -52,7 +52,7 @@ class JournalEntry(AccountsController):
 
 		accounts: DF.Table[JournalEntryAccount]
 		activity: DF.DynamicLink | None
-		activity_type: DF.Literal["Planning Activities", "Additional Activities"]
+		activity_type: DF.Literal["Major Activities", "Additional Activities"]
 		amended_from: DF.Link | None
 		apply_tds: DF.Check
 		approved_date: DF.Date | None

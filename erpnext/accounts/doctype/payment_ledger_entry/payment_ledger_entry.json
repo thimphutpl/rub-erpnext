@@ -161,7 +161,7 @@
    "fieldname": "activity_type",
    "fieldtype": "Select",
    "label": "Activity Type",
-   "options": "\nPlanning Activities\nAdditional Activities"
+   "options": "\nMajor Activities\nAdditional Activities"
   },
   {
    "fieldname": "activity",

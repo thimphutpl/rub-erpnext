@@ -398,8 +398,8 @@ def make_entry(args, adv_adj, update_outstanding, from_repost=False):
 				ex_amount = 0
 				ex_amount = flt(args.credit_in_account_currency) if flt(args.credit_in_account_currency) > 0 else flt(args.debit_in_account_currency)
 				activity_type = None
-				if frappe.db.exists("Planning Activities", args.activity):
-					activity_type = "Planning Activities"
+				if frappe.db.exists("Major Activities", args.activity):
+					activity_type = "Major Activities"
 				elif frappe.db.exists("Additional Activities", args.activity):
 					activity_type = "Additional Activities"
 				if not args.is_cancelled:
@@ -840,7 +840,7 @@ def validate_against_planning_activities(args):
 def get_budget_amount(self):
 	posting_date = self.posting_date
 	result = None
-	if self.activity_type == "Planning Activities":
+	if self.activity_type == "Major Activities":
 		result = frappe.db.sql(
 			"""
 			select api.approved_budget from 
